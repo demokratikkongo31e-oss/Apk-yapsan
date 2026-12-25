@@ -38,18 +38,3 @@ jobs:
             fi
           fi
           ls -la app/src/main/java/com/h2a/app app/src/main/assets
-
-      - name: Assemble Debug APK
-        run: |
-          if [ -f "./gradlew" ]; then
-            chmod +x ./gradlew
-            ./gradlew assembleDebug --stacktrace
-          else
-            gradle assembleDebug --stacktrace
-          fi
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: app-debug
-          path: app/build/outputs/apk/debug/*.apk
